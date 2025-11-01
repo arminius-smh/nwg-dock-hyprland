@@ -62,6 +62,8 @@ var (
 	classesToIgnore                    []string
 	mouseInsideDock                    bool
 	mouseInsideHotspot                 bool
+	lang                               string
+	lang_short                         string
 )
 
 // Flags
@@ -91,6 +93,7 @@ var position = flag.String("p", "bottom", "Position: \"bottom\", \"top\" \"left\
 var resident = flag.Bool("r", false, "Leave the program resident, but w/o hotspot")
 var targetOutput = flag.String("o", "", "name of Output to display the dock on")
 var allowMultipleInstances = flag.Bool("m", false, "allow Multiple instances of the dock (skip lock file check)")
+var langFlag = flag.String("la", "", "Override locale setting for tooltips")
 
 var vertical bool
 var alignmentBox *gtk.Box
@@ -411,6 +414,16 @@ func main() {
 		log.Infof("Ignoring classes: '%s'", *ignoreClasses)
 		classesToIgnore = strings.Split(*ignoreClasses, " ")
 	}
+
+	if *langFlag != "" {
+		log.Info("Setting language to: ", *langFlag)
+		lang = *langFlag
+	} else {
+		lang = strings.Split(os.Getenv("LANG"), ".")[0]
+	}
+	lang = strings.ToUpper(lang)
+	lang_short = strings.Split(lang, "_")[0]
+
 
 	// Gentle SIGTERM handler thanks to reiki4040 https://gist.github.com/reiki4040/be3705f307d3cd136e85
 	signalChan := make(chan os.Signal, 1)

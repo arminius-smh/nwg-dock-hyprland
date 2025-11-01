@@ -828,8 +828,20 @@ func getName(appName string) string {
 		if err != nil {
 			return name
 		}
+
 		for _, line := range lines {
-			if strings.HasPrefix(strings.ToUpper(line), "NAME=") {
+			line_upper := strings.ToUpper(line)
+			if strings.HasPrefix(line_upper, fmt.Sprintf("NAME[%s]=", lang)) {
+				name = line[12:]
+				break
+			}
+
+			if strings.HasPrefix(line_upper, fmt.Sprintf("NAME[%s]=", lang_short)) {
+				name = line[9:]
+				break
+			}
+
+			if strings.HasPrefix(line_upper, "NAME=") {
 				name = line[5:]
 				break
 			}
